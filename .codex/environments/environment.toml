@@ -1,0 +1,10 @@
+version = 1
+name = "codex-buddy"
+
+[setup]
+script = ""
+
+[[actions]]
+name = "Build Plugin"
+icon = "run"
+command = "./script/build_plugin.sh"

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" color="#787E86" viewBox="0 0 24 24" fill="none">
+  <title>Thread Lens</title>
+  <style>@media (prefers-color-scheme: dark) { :root { color: #BCC0C6; } }</style>
+  <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.6 2.85a7.75 7.75 0 1 1-2.4 15.12l-4.55 1.15 1.1-4.18A7.75 7.75 0 0 1 10.6 2.85Z"/>
+    <path d="m16.1 16.1 5.05 5.05M7.85 8.9h5.5m-5.5 3.5h3.45"/>
+  </g>
+</svg>

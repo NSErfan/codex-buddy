@@ -1,0 +1,12 @@
+{
+  "name": "codex-buddy-local",
+  "interface": { "displayName": "Codex Buddy" },
+  "plugins": [
+    {
+      "name": "codex-buddy",
+      "source": { "source": "local", "path": "./codex-buddy" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "codex-buddy": {
+      "command": "./bin/CodexBuddyPlugin",
+      "cwd": "."
+    }
+  }
+}

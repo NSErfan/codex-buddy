@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex Buddy</title>
+  <style>{{STYLES}}</style>
+</head>
+<body>
+  <div class="app" id="app">
+    <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Close library filters" tabindex="-1"></button>
+    <aside class="sidebar" id="sidebar" aria-label="Library filters">
+      <div class="brand"><button id="brand-toggle" class="brand-mark" data-icon="buddy" type="button" title="Hide library filters" aria-label="Hide library filters" aria-controls="sidebar"></button><div><strong>Codex Buddy</strong><span>A little order. More flow.</span><span>v0.1.21</span></div></div>
+      <nav id="filters" aria-label="Chat filters"></nav>
+      <div class="label-heading"><span>Collections</span><button class="icon-button" data-create="collection" data-icon="plus" type="button" title="New collection" aria-label="New collection"></button></div>
+      <div id="collections" class="label-list"></div>
+      <div class="label-heading"><span>Tags</span><button class="icon-button" data-create="tag" data-icon="plus" type="button" title="New tag" aria-label="New tag"></button></div>
+      <div id="tags" class="label-list"></div>
+      <div class="sidebar-footer"><span class="status-dot" id="status-dot" aria-hidden="true"></span><span id="status" role="status">Connecting…</span><button id="refresh" class="icon-button" data-icon="refresh" type="button" title="Refresh chats" aria-label="Refresh chats"></button></div>
+    </aside>
+    <main class="library" id="library">
+      <div class="search-area">
+        <div class="search-line"><button id="sidebar-toggle" class="icon-button sidebar-toggle" data-icon="sidebar" type="button" title="Library filters" aria-label="Library filters" aria-controls="sidebar" aria-expanded="false"></button><label class="search-box"><span data-icon="search" aria-hidden="true"></span><input id="search" type="search" placeholder="Search chats and messages" autocomplete="off" aria-label="Search chats and messages"><kbd class="shortcut">⌘K</kbd></label></div>
+        <div class="mode-switch" role="group" aria-label="Search mode"><button type="button" data-mode="smart" title="Find exact words and related ideas"><span data-icon="sparkles"></span>Smart</button><button type="button" data-mode="keyword" title="Find the words you enter">Keyword</button></div>
+      </div>
+      <div class="list-heading"><span class="heading-icon" id="filter-icon" data-icon="chats"></span><h1 id="filter-title">All chats</h1><span id="count" class="count" aria-live="polite"></span><button id="selection-toggle" class="selection-button" type="button" aria-pressed="false" title="Select chats: ⌘-click to toggle, Shift-click for a range">Select</button></div>
+      <div class="controls">
+        <div id="group" class="choice"></div>
+        <div id="sort" class="choice"></div>
+        <button id="direction" class="icon-button direction" type="button" title="Change sort direction" aria-label="Change sort direction"></button>
+      </div>
+      <div id="selection-toolbar" class="selection-toolbar" aria-label="Chat selection" hidden>
+        <label class="select-all"><input id="select-all" type="checkbox">Select all results</label>
+        <span id="selection-count" role="status">0 selected</span>
+        <button id="selection-clear" class="selection-button" type="button" disabled>Clear</button>
+        <button id="bulk-actions" class="selection-button" type="button" aria-haspopup="dialog" disabled>Actions…</button>
+      </div>
+      <div id="bulk-feedback" class="notice" role="status" hidden></div>
+      <div id="notice" class="notice" role="alert" hidden></div>
+      <div id="results" class="results" role="region" aria-label="Chats" aria-busy="true"></div>
+    </main>
+    <section class="detail" aria-label="Chat preview"><div class="preview-toolbar"><button id="preview-sidebar-toggle" class="icon-button preview-sidebar-toggle" data-icon="sidebar" type="button" title="Hide library filters" aria-label="Hide library filters" aria-controls="sidebar" aria-expanded="true"></button><button id="preview-back" class="back-button" type="button"><span data-icon="back"></span>Chats</button><span class="preview-label"><span data-icon="chat"></span>Chat preview</span></div><div id="detail"></div></section>
+  </div>
+  <dialog id="label-dialog" aria-labelledby="dialog-title"><form method="dialog" id="label-form"><h2 id="dialog-title">New label</h2><label for="label-name">Name</label><input id="label-name" maxlength="120" required><div class="dialog-actions"><button type="button" id="dialog-delete" hidden>Remove</button><button value="cancel" type="button" id="dialog-cancel">Cancel</button><button value="save" type="submit" class="primary">Save</button></div></form></dialog>
+  <dialog id="chat-actions-dialog" aria-labelledby="chat-actions-title"><h2 id="chat-actions-title">Chat actions</h2><p id="chat-actions-name" class="dialog-chat-name"></p><div class="chat-action-list"><button id="chat-archive" type="button"><span data-icon="archive"></span><span id="chat-archive-label">Archive chat</span></button><button id="chat-delete" class="destructive-text" type="button"><span data-icon="trash"></span>Delete chat…</button></div><div class="dialog-actions"><button id="chat-actions-cancel" type="button">Cancel</button></div></dialog>
+  <dialog id="bulk-actions-dialog" aria-labelledby="bulk-actions-title"><h2 id="bulk-actions-title">Bulk actions</h2><p id="bulk-actions-name" class="dialog-chat-name"></p><div class="chat-action-list"><button id="bulk-archive" type="button"></button><button id="bulk-restore" type="button"></button><button id="bulk-delete" class="destructive-text" type="button">Delete selected chats…</button></div><div class="bulk-label-picker"><label for="bulk-label">Tag or collection</label><select id="bulk-label"></select><div class="dialog-actions"><button id="bulk-label-add" type="button">Add to selected</button><button id="bulk-label-remove" type="button">Remove from selected</button></div></div><div class="dialog-actions"><button id="bulk-actions-cancel" type="button">Cancel</button></div></dialog>
+  <dialog id="chat-confirm-dialog" aria-labelledby="chat-confirm-title" aria-describedby="chat-confirm-description"><h2 id="chat-confirm-title"></h2><p id="chat-confirm-name" class="dialog-chat-name"></p><p id="chat-confirm-description" class="dialog-description"></p><p id="chat-action-progress" class="dialog-description" role="status" hidden></p><div class="dialog-actions"><button id="chat-confirm-cancel" type="button">Cancel</button><button id="chat-confirm-action" class="primary" type="button"></button></div></dialog>
+  <dialog id="chat-error-dialog" aria-labelledby="chat-error-title" aria-describedby="chat-error-message"><h2 id="chat-error-title">Chat action needs attention</h2><p id="chat-error-name" class="dialog-chat-name"></p><p id="chat-error-message" class="dialog-description" role="alert"></p><div class="dialog-actions"><button id="chat-error-close" type="button">Close</button></div></dialog>
+  <dialog id="work-dialog" aria-labelledby="work-dialog-title"></dialog>
+  <script>{{SCRIPT}}</script>
+</body>
+</html>

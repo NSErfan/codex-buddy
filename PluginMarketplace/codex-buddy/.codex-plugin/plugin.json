@@ -1,0 +1,17 @@
+{
+  "name": "codex-buddy",
+  "version": "0.1.21",
+  "description": "Search and organize local Codex conversations in the desktop app.",
+  "author": { "name": "Erfan" },
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Codex Buddy",
+    "shortDescription": "Find local Codex chats",
+    "longDescription": "Browse, search, and organize your local Codex conversations.",
+    "developerName": "Erfan",
+    "category": "Productivity",
+    "capabilities": ["Interactive"],
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg"
+  }
+}

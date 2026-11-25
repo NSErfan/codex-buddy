@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: macOS tests and plugin build
+    runs-on: macos-15
+    timeout-minutes: 25
+    env:
+      # The locked Swift Collections release requires Swift 6.2 or newer.
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Show toolchain versions
+        run: |
+          swift --version
+          node --version
+
+      - name: Run Swift tests
+        run: swift test --force-resolved-versions
+
+      - name: Run plugin UI tests
+        run: node --test Tests/PluginUITests/*.js
+
+      - name: Build the local plugin
+        run: ./script/build_plugin.sh --force-resolved-versions
