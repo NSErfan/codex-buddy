@@ -8,6 +8,10 @@ Find a conversation you had in Codex without remembering exactly what you called
 
 Codex Buddy is an independent project. It is not affiliated with or endorsed by OpenAI.
 
+![Codex Buddy in dark mode, with collections and tags, ten fictional chats grouped by project, and a photo sync conversation open in the preview](docs/screenshots/library.webp)
+
+*The screenshots and search demo use fictional conversations.*
+
 ## Install from source
 
 You need macOS 14 or later (macOS 15 or later for Smart search), Xcode 26 or a Swift 6.2+ toolchain, the Codex desktop app, and the Codex CLI. The local marketplace install was tested with Codex CLI 0.167.2. GitHub and Jira integrations are optional.
@@ -23,6 +27,27 @@ codex plugin add codex-buddy@codex-buddy-local
 Restart the desktop app and open **Codex Buddy**. The first build fetches the pinned Swift packages. The plugin is built for the Mac you compile on. To update, pull the source, rerun the build and plugin add commands, and restart the desktop app.
 
 If chats don't load, check that a compatible CLI is installed at `/opt/homebrew/bin/codex` or `/usr/local/bin/codex`. If neither is present, Buddy tries the helper in `/Applications/Codex.app`. See the [usage guide](docs/usage.md#integration-and-scope) for compatibility details.
+
+## How search compares
+
+Say you remember the problem, **“stop duplicate uploads,”** but forgot that the fix was discussed in a chat called **“Make photo sync safe to retry.”** Here’s what the same query returned across a library of 10 fictional chats:
+
+| Search | Results |
+| --- | --- |
+| Codex built-in search | **Stop duplicate uploads in staging logs**, a chat about duplicate rows in a dashboard. |
+| Codex Buddy · Keyword | The same staging-log chat. |
+| Codex Buddy · Smart | Both chats. The preview highlights the photo sync fix: reuse a stable upload ID on retries. |
+
+![Codex Buddy Smart search finds two results for “stop duplicate uploads” and highlights the stable upload ID solution in the photo sync chat](docs/screenshots/smart-search.webp)
+
+<details>
+<summary>See the Keyword result for the same query</summary>
+
+![Codex Buddy Keyword search finds one staging-log chat and highlights the matching words in its title and message](docs/screenshots/keyword-search.webp)
+
+</details>
+
+Codex’s [Search chats](https://learn.chatgpt.com/docs/app/commands#search-past-chats-and-find-in-a-chat) can also match conversation text and branch names when expanded matching is available. In this demo, searching Codex for `stable upload ID` found the photo sync chat. The Codex results were measured directly against the app-server bundled with ChatGPT desktop 26.1120.50957; the screenshots show Codex Buddy 0.1.21.
 
 ## Where your data goes
 
