@@ -20,7 +20,7 @@ SwiftPM fetches these packages at the revisions in [`Package.resolved`](Package.
 | swift-sentencepiece | 0.0.6 | [MIT](https://github.com/jkrukowski/swift-sentencepiece/blob/36a8b2b45733f6adb3092100f16e4c7d38a10a7c/LICENSE.md) |
 | swift-transformers | 0.1.20 | [Apache 2.0](https://github.com/huggingface/swift-transformers/blob/940a4fac109d7d68817b22382de4894a8ea945c3/LICENSE) |
 
-The swift-sentencepiece wrapper fetches a checksum-pinned [SentencePiece XCFramework](https://github.com/jkrukowski/swift-sentencepiece/releases/tag/0.0.5). It contains [Google SentencePiece](https://github.com/google/sentencepiece/blob/master/LICENSE) (Apache 2.0). Its headers also carry notices for Abseil compatibility code (Apache 2.0), Protocol Buffers Lite (BSD 3-Clause), and esaxx and SAIS-Lite (MIT). The binary artifact is not vendored in this repository.
+The swift-sentencepiece wrapper fetches a checksum-pinned [SentencePiece XCFramework](https://github.com/jkrukowski/swift-sentencepiece/releases/tag/0.0.5). It contains [Google SentencePiece 0.2.0](https://github.com/google/sentencepiece/blob/v0.2.0/LICENSE) (Apache 2.0). Its headers also carry notices for Abseil compatibility code (Apache 2.0), Protocol Buffers Lite and [Darts-clone](https://github.com/s-yata/darts-clone/blob/master/COPYING.md) (BSD 3-Clause), and esaxx and SAIS-Lite (MIT). The binary artifact is not vendored in this repository.
 
 The Swift package links to [system SQLite](https://www.sqlite.org/copyright.html) on macOS. It does not bundle SQLite source.
 
