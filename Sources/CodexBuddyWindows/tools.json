@@ -1,0 +1,440 @@
+[
+  {
+    "name": "buddy_library",
+    "title": "Codex Buddy",
+    "description": "Open your local chat library.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ],
+        "resourceUri": "ui://codex-buddy/library/0.1.21"
+      },
+      "openai/ui": {
+        "entrypoints": [
+          {
+            "type": "global"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "buddy_status",
+    "title": "Library status",
+    "description": "Read the library status and filters.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    }
+  },
+  {
+    "name": "buddy_search",
+    "title": "Search chats",
+    "description": "Search and arrange local chats.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "filter": {
+          "type": "string"
+        },
+        "grouping": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    }
+  },
+  {
+    "name": "buddy_details",
+    "title": "Chat details",
+    "description": "Read the selected chat preview and passages related to a search.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "threadID": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "threadID"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    }
+  },
+  {
+    "name": "buddy_work",
+    "title": "Linked work",
+    "description": "Read cached Jira and PR details for visible chats and refresh them in the background.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "threadIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20
+        },
+        "refresh": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "threadIDs"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    }
+  },
+  {
+    "name": "buddy_set_work",
+    "title": "Edit linked work",
+    "description": "Save a local Jira and PR selection for a chat. Automatic discovers links, manual uses the supplied link, and none hides that kind.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "threadID": {
+          "type": "string"
+        },
+        "jiraMode": {
+          "type": "string",
+          "enum": [
+            "automatic",
+            "manual",
+            "none"
+          ]
+        },
+        "jiraValue": {
+          "type": "string"
+        },
+        "pullRequestMode": {
+          "type": "string",
+          "enum": [
+            "automatic",
+            "manual",
+            "none"
+          ]
+        },
+        "pullRequestValue": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "threadID",
+        "jiraMode",
+        "pullRequestMode"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    }
+  },
+  {
+    "name": "buddy_refresh",
+    "title": "Refresh library",
+    "description": "Refresh the local chat index.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    }
+  },
+  {
+    "name": "buddy_open_chat",
+    "title": "Open chat",
+    "description": "Open the selected chat in Codex.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "threadID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "threadID"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    }
+  },
+  {
+    "name": "buddy_set_archived",
+    "title": "Archive or restore chat",
+    "description": "Archive or restore the selected Codex chat.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "threadID": {
+          "type": "string"
+        },
+        "archived": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "threadID",
+        "archived"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    }
+  },
+  {
+    "name": "buddy_delete_chat",
+    "title": "Delete chat",
+    "description": "Permanently delete the selected Codex chat and its spawned chats.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "threadID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "threadID"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    }
+  },
+  {
+    "name": "buddy_create_label",
+    "title": "Create label",
+    "description": "Create a tag or collection.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "kind"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    }
+  },
+  {
+    "name": "buddy_set_label",
+    "title": "Update chat label",
+    "description": "Add or remove a chat label.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "threadID": {
+          "type": "string"
+        },
+        "included": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "threadID",
+        "included"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    }
+  },
+  {
+    "name": "buddy_rename_label",
+    "title": "Rename label",
+    "description": "Rename a tag or collection.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    }
+  },
+  {
+    "name": "buddy_delete_label",
+    "title": "Remove label",
+    "description": "Remove a tag or collection.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    }
+  }
+]

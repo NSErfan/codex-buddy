@@ -1,6 +1,6 @@
 # Codex Buddy
 
-Find a conversation you had in Codex without remembering exactly what you called it. Codex Buddy is a macOS desktop plugin that searches your local Codex history and lets you organize it with tags and collections.
+Find a conversation you had in Codex without remembering exactly what you called it. Codex Buddy is a desktop plugin for macOS and Windows 11 x64 that searches your local Codex history and lets you organize it with tags and collections.
 
 - **Find chats by word or meaning.** Search titles and messages, then preview the matching passage before opening the chat in Codex.
 - **Organize your library.** Group chats by project, folder, or day. Tag, archive, or restore several chats at once.
@@ -12,7 +12,11 @@ Codex Buddy is an independent project. It is not affiliated with or endorsed by 
 
 *The screenshots and search demo use fictional conversations.*
 
-## Install from source
+## Windows 11
+
+See the [Windows install and build guide](docs/windows.md) for the x64 desktop plugin.
+
+## Install from source on macOS
 
 You need macOS 14 or later (macOS 15 or later for Smart search), Xcode 26 or a Swift 6.2+ toolchain, the Codex desktop app, and the Codex CLI. The local marketplace install was tested with Codex CLI 0.167.2. GitHub and Jira integrations are optional.
 

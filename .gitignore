@@ -16,3 +16,6 @@ PluginMarketplace/codex-buddy/bin/
 *.db
 *.db-*
 *.safetensors
+
+__pycache__/
+*.pyc

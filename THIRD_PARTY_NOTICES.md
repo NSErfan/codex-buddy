@@ -27,3 +27,7 @@ The Swift package links to [system SQLite](https://www.sqlite.org/copyright.html
 ## Runtime model
 
 Smart search downloads [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/c9745ed1d9f207416be6d2e6f8de32d1f16199bf) (Apache 2.0). Its files are separate from this repository and the local plugin package.
+
+## Windows runtime
+
+The Windows package bundles CPython, its SQLite library, and the Python packages needed for local ONNX inference and Unicode text processing. The package includes the dependencies' license notices under `licenses/`. Windows downloads the [ONNX export and tokenizer of all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/855bcf54d21334332f75db10bdd48970ff0ef547) (Apache 2.0).
