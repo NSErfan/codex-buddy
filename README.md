@@ -8,7 +8,7 @@ Find a conversation you had in Codex without remembering exactly what you called
 
 Codex Buddy is an independent project. It is not affiliated with or endorsed by OpenAI.
 
-![Codex Buddy in dark mode, with collections and tags, ten fictional chats grouped by project, and a photo sync conversation open in the preview](docs/screenshots/library.webp)
+![Codex Buddy in dark mode, with collections and tags, ten fictional chats grouped by project, and a photo sync conversation open in the preview](docs/screenshots/library-gpt-6-2.webp)
 
 *The screenshots and search demo use fictional conversations.*
 
@@ -38,12 +38,12 @@ Say you remember the problem, **“stop duplicate uploads,”** but forgot that 
 | Codex Buddy · Keyword | The same staging-log chat. |
 | Codex Buddy · Smart | Both chats. The preview highlights the photo sync fix: reuse a stable upload ID on retries. |
 
-![Codex Buddy Smart search finds two results for “stop duplicate uploads” and highlights the stable upload ID solution in the photo sync chat](docs/screenshots/smart-search.webp)
+![Codex Buddy Smart search finds two results for “stop duplicate uploads” and highlights the stable upload ID solution in the photo sync chat](docs/screenshots/smart-search-gpt-6-2.webp)
 
 <details>
 <summary>See the Keyword result for the same query</summary>
 
-![Codex Buddy Keyword search finds one staging-log chat and highlights the matching words in its title and message](docs/screenshots/keyword-search.webp)
+![Codex Buddy Keyword search finds one staging-log chat and highlights the matching words in its title and message](docs/screenshots/keyword-search-gpt-6-2.webp)
 
 </details>
 
