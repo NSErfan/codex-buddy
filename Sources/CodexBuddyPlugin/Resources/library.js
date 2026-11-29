@@ -1054,10 +1054,10 @@ function handleKey(event) {
     if (elements.app.classList.contains("preview-visible")) { hidePreview(); return; }
     if (state.selectionMode) { setSelectionMode(false); elements["selection-toggle"].focus(); return; }
   }
-  if (event.metaKey && ["k", "f"].includes(event.key.toLowerCase())) { event.preventDefault(); hidePreview(false); toggleSidebar(false); elements.search.focus(); return; }
+  if ((event.metaKey || event.ctrlKey) && ["k", "f"].includes(event.key.toLowerCase())) { event.preventDefault(); hidePreview(false); toggleSidebar(false); elements.search.focus(); return; }
   const fromResults = elements.results.contains(event.target);
   const focusedID = event.target.closest(".thread")?.dataset.threadId || event.target.closest(".thread-checkbox")?.dataset.selectionId || state.selected;
-  if (event.metaKey && event.key === "Enter" && focusedID) { event.preventDefault(); openThread(focusedID); return; }
+  if ((event.metaKey || event.ctrlKey) && event.key === "Enter" && focusedID) { event.preventDefault(); openThread(focusedID); return; }
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "a" && (fromResults || elements["selection-toolbar"].contains(event.target))) {
     event.preventDefault();
     if (!state.selectionMode) setSelectionMode(true);
